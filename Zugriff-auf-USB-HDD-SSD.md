@@ -1,4 +1,250 @@
-#
+# Bei Ubuntu Server 22.04.4 habe ich eine HDD mit USB angeschlossen. Wie kann ich über die Befehlszeile darauf zugreifen?
+
+Um eine über USB angeschlossene HDD auf einem Ubuntu Server 22.04.4 über die Befehlszeile zugänglich zu machen, folgen Sie diesen Schritten:
+
+---
+
+### 1. **Überprüfen, ob die HDD erkannt wird**
+Führen Sie folgenden Befehl aus, um zu sehen, ob das System die HDD erkannt hat:
+```bash
+sudo fdisk -l
+```
+Die Ausgabe zeigt eine Liste aller verfügbaren Festplatten. Suchen Sie nach dem Gerät, das Ihre USB-HDD repräsentiert, z. B. `/dev/sdb`.
+
+---
+
+### 2. **Prüfen Sie die Partitionen**
+Falls die Festplatte Partitionen enthält, werden diese als `/dev/sdb1`, `/dev/sdb2` usw. angezeigt. Falls keine Partitionen vorhanden sind, müssen Sie möglicherweise eine erstellen (siehe **Optionale Schritte**).
+
+---
+
+### 3. **Dateisystem überprüfen**
+Führen Sie den folgenden Befehl aus, um das Dateisystem der Partition(en) zu identifizieren:
+```bash
+sudo blkid
+```
+Die Ausgabe zeigt das Dateisystem (z. B. `ext4`, `ntfs`, `vfat`) der jeweiligen Partition.
+
+---
+
+### 4. **Verzeichnis erstellen und Festplatte einhängen**
+Erstellen Sie ein Verzeichnis, um die Festplatte dort einzuhängen (z. B. `/mnt/usb_hdd`):
+```bash
+sudo mkdir -p /mnt/usb_hdd
+```
+Hängen Sie die Partition ein (ersetzen Sie `/dev/sdb1` durch die korrekte Partition):
+```bash
+sudo mount /dev/sdb1 /mnt/usb_hdd
+```
+
+---
+
+### 5. **Zugriff auf die Daten**
+Jetzt können Sie auf die Festplatte zugreifen:
+```bash
+cd /mnt/usb_hdd
+ls
+```
+
+---
+
+### 6. **Automatisches Einhängen beim Start (optional)**
+Um sicherzustellen, dass die Festplatte beim Systemstart automatisch eingehängt wird, fügen Sie sie in die Datei `/etc/fstab` ein:
+1. Sichern Sie die aktuelle `fstab`:
+   ```bash
+   sudo cp /etc/fstab /etc/fstab.backup
+   ```
+2. Ermitteln Sie die UUID der Partition:
+   ```bash
+   sudo blkid
+   ```
+3. Fügen Sie die UUID in die `fstab` ein:
+   ```bash
+   sudo nano /etc/fstab
+   ```
+   Beispielzeile:
+   ```
+   UUID=xxxx-xxxx   /mnt/usb_hdd   ext4   defaults   0   2
+   ```
+   Ersetzen Sie `xxxx-xxxx` durch die ermittelte UUID und `ext4` durch das tatsächliche Dateisystem.
+
+---
+
+### **Optionale Schritte: Partitionieren und Formatieren**
+Falls die HDD keine Partitionen oder kein unterstütztes Dateisystem enthält:
+1. Partitionieren mit `fdisk`:
+   ```bash
+   sudo fdisk /dev/sdb
+   ```
+2. Formatieren mit einem unterstützten Dateisystem:
+   ```bash
+   sudo mkfs.ext4 /dev/sdb1
+   ```
+3. Danach die Schritte zum Einhängen wiederholen.
+
+---
+
+Mit diesen Schritten sollte die HDD über die Befehlszeile zugänglich sein.
+
+----
+
+----
+
+----
+
+# Da darf jetzt nur root zugreifen.
+
+Um den Zugriff auf die Festplatte so anzupassen, dass auch andere Benutzer (nicht nur `root`) darauf zugreifen können, müssen Sie die Zugriffsrechte oder Besitzverhältnisse ändern. Hier sind die Schritte:
+
+---
+
+### 1. **Überprüfen Sie die aktuellen Berechtigungen**
+Führen Sie den folgenden Befehl aus, um zu sehen, wem das Verzeichnis gehört:
+```bash
+ls -ld /mnt/usb_hdd
+```
+Standardmäßig gehört es `root:root` und hat möglicherweise die Berechtigungen `drwx------`.
+
+---
+
+### 2. **Besitz ändern**
+Wenn ein bestimmter Benutzer (z. B. `dustin`) oder eine Gruppe auf die Festplatte zugreifen soll, ändern Sie den Besitzer:
+- Für einen Benutzer:
+  ```bash
+  sudo chown dustin /mnt/usb_hdd
+  ```
+- Für eine Gruppe (z. B. `users`):
+  ```bash
+  sudo chown :users /mnt/usb_hdd
+  ```
+
+---
+
+### 3. **Zugriffsrechte anpassen**
+Falls mehrere Benutzer Zugriff benötigen, können Sie die Berechtigungen anpassen:
+- Lese- und Schreibrechte für alle:
+  ```bash
+  sudo chmod 777 /mnt/usb_hdd
+  ```
+- Lese- und Schreibrechte nur für den Besitzer und die Gruppe:
+  ```bash
+  sudo chmod 770 /mnt/usb_hdd
+  ```
+
+---
+
+### 4. **Automatische Berechtigungen bei `/etc/fstab`-Einträgen**
+Wenn die Festplatte über `/etc/fstab` eingebunden wird, können Sie die Berechtigungen direkt dort festlegen:
+1. Fügen Sie beim Eintrag in `/etc/fstab` die Option `umask` (für Berechtigungen) oder `uid`/`gid` (für Besitz) hinzu:
+   Beispiel für ein FAT32- oder NTFS-Dateisystem:
+   ```
+   UUID=xxxx-xxxx   /mnt/usb_hdd   ntfs-3g   uid=dustin,gid=users,umask=0022   0   0
+   ```
+   Für ein Linux-Dateisystem wie `ext4`:
+   ```
+   UUID=xxxx-xxxx   /mnt/usb_hdd   ext4   defaults   0   2
+   ```
+   Ersetzen Sie `uid=dustin` und `gid=users` durch den gewünschten Benutzer und die Gruppe.
+
+2. Aktualisieren Sie die Mounts:
+   ```bash
+   sudo mount -a
+   ```
+
+---
+
+### 5. **Berechtigungen für Dateien innerhalb der Festplatte ändern**
+Falls sich bereits Dateien auf der Festplatte befinden, müssen Sie die Rechte möglicherweise rekursiv ändern:
+```bash
+sudo chown -R dustin /mnt/usb_hdd
+sudo chmod -R 770 /mnt/usb_hdd
+```
+
+---
+
+### Zusammenfassung der wichtigsten Änderungen
+- **Besitz ändern:** `chown`.
+- **Rechte anpassen:** `chmod`.
+- **Dauerhafte Berechtigungen:** `/etc/fstab` konfigurieren.
+
+Nach diesen Anpassungen sollte der Zugriff auf die HDD wie gewünscht möglich sein.
+
+----
+
+----
+
+----
+
+# Wie kopiere ich alle Dateien inklusive Unterordner in ein Verzeichnis?
+
+Um alle Dateien inklusive Unterordner in ein anderes Verzeichnis zu kopieren, können Sie den `cp`-Befehl mit der Option `-r` (rekursiv) verwenden. Hier ist die Syntax:
+
+---
+
+### 1. **Grundlegender Befehl**
+```bash
+cp -r /pfad/zum/quellordner/* /pfad/zum/zielordner/
+```
+
+#### Erklärungen:
+- `-r`: Kopiert alle Dateien und Unterverzeichnisse rekursiv.
+- `*`: Kopiert den Inhalt des Quellverzeichnisses (nicht das Verzeichnis selbst).
+- `/pfad/zum/quellordner/`: Der Ordner, dessen Inhalt kopiert werden soll.
+- `/pfad/zum/zielordner/`: Der Zielordner, in den die Dateien kopiert werden sollen.
+
+---
+
+### 2. **Beispiel**
+Angenommen, Sie möchten alles aus `/home/user/source` nach `/home/user/destination` kopieren:
+```bash
+cp -r /home/user/source/* /home/user/destination/
+```
+
+---
+
+### 3. **Erhalt von Dateiberechtigungen und Zeitstempeln**
+Falls Sie möchten, dass Berechtigungen, Besitzer und Zeitstempel erhalten bleiben, verwenden Sie zusätzlich die Option `-p`:
+```bash
+cp -rp /pfad/zum/quellordner/* /pfad/zum/zielordner/
+```
+
+---
+
+### 4. **Kopieren des gesamten Verzeichnisses selbst**
+Wenn Sie den gesamten Quellordner (inklusive des Ordners selbst) kopieren möchten, geben Sie den Ordner ohne `*` an:
+```bash
+cp -r /pfad/zum/quellordner /pfad/zum/zielordner/
+```
+
+---
+
+### 5. **Alternative mit `rsync`**
+Falls Sie eine genaue Kontrolle über den Kopiervorgang benötigen oder sicherstellen möchten, dass nur geänderte Dateien kopiert werden:
+```bash
+rsync -av /pfad/zum/quellordner/ /pfad/zum/zielordner/
+```
+
+#### Vorteile von `rsync`:
+- Schneller bei großen Datenmengen.
+- Zeigt detaillierte Fortschrittsinformationen.
+- Synchronisiert nur geänderte Dateien.
+
+---
+
+### Hinweis:
+- Stellen Sie sicher, dass Sie die erforderlichen Zugriffsrechte für die Quell- und Zielordner haben (z. B. mit `sudo` bei Bedarf).
+- Wenn die Zielverzeichnisse nicht existieren, erstellen Sie sie vorab mit:
+  ```bash
+  mkdir -p /pfad/zum/zielordner/
+  ```
+
+----
+
+----
+
+----
+
+# Wie suche ich in Ubuntu nach dem Datei- oder Ordnernamen "valheim"?
 
 Um in Ubuntu nach einer Datei oder einem Ordner mit dem Namen `valheim` zu suchen, stehen Ihnen verschiedene Befehle zur Verfügung. Hier sind die häufigsten Methoden:
 
