@@ -7,9 +7,9 @@ sudo apt update && sudo apt install zip
 Schritte:
 	1.	Packen Sie den Ordnerinhalt in eine ZIP-Datei:
 
-´´´Bash
+```Bash
 zip -r /mnt/usb_hdd/valheim.zip /home/valheim/*
-´´´
+```
 
 Erklärung:
 	•	zip: Startet das Packprogramm.
@@ -20,9 +20,9 @@ Erklärung:
 	2.	Packen Sie den gesamten Ordner (inkl. des Ordners selbst):
 Falls Sie den gesamten Ordner (inklusive des Ordnernamens) packen möchten:
 
-´´´Bash
+```Bash
 zip -r /mnt/usb_hdd/valheim.zip /home/valheim
-´´´
+```
 
 Hier wird der Ordner valheim als Wurzelordner in der ZIP-Datei enthalten sein.
 
@@ -31,6 +31,6 @@ Wichtige Hinweise:
 	•	Falls die ZIP-Datei bereits existiert, wird sie überschrieben.
 	•	Für große Dateien und Verzeichnisse könnten Sie stattdessen tar.gz verwenden, da es schneller und platzsparender ist:
 
-´´´Bash
+```Bash
 tar -czvf /mnt/usb_hdd/valheim.tar.gz /home/valheim
-´´´
+```
