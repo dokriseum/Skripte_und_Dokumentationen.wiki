@@ -1,3 +1,5 @@
+# Wie packe ich den gesamten Inhalt des Ordners "/home/valheim" als ZIP in den Ordner "/mnt/usb_hdd/valheim.zip"?
+
 Um den gesamten Inhalt des Ordners /home/valheim als ZIP-Datei zu packen und diese Datei im Ordner /mnt/usb_hdd/valheim.zip zu speichern, können Sie den Befehl zip verwenden. Falls zip noch nicht installiert ist, installieren Sie es zuerst:
 
 ```Bash
@@ -25,6 +27,8 @@ zip -r /mnt/usb_hdd/valheim.zip /home/valheim
 ```
 
 Hier wird der Ordner valheim als Wurzelordner in der ZIP-Datei enthalten sein.
+
+----
 
 Wichtige Hinweise:
 	•	Stellen Sie sicher, dass Sie Schreibrechte auf /mnt/usb_hdd/ haben. Verwenden Sie sudo, falls nötig.
