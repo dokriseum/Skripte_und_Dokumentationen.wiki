@@ -10,6 +10,6 @@
 * [alecs nametags](https://www.curseforge.com/hytale/mods/alecs-nametags)
 * [item magnet](https://www.curseforge.com/hytale/mods/item-magnet)
 * [multitools](https://www.curseforge.com/hytale/mods/multitools)
-* 
-* 
-* 
+* [alecs cats](https://www.curseforge.com/hytale/mods/alecs-cats)
+* [repair workbench](https://www.curseforge.com/hytale/mods/repair-workbench)
+* [ore crusher](https://www.curseforge.com/hytale/mods/ore-crusher)
