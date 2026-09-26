@@ -1,0 +1,1 @@
+[Better Map](https://www.curseforge.com/hytale/mods/bettermap)
