@@ -2,10 +2,10 @@
 * [eyespy](https://www.curseforge.com/hytale/mods/eyespy)
 * [perfect parries](https://www.curseforge.com/hytale/mods/perfect-parries)
 * [lucky mining](https://www.curseforge.com/hytale/mods/lucky-mining)
-* 
-* 
-* 
-* 
+* [simply trash](https://www.curseforge.com/hytale/mods/simply-trash)
+* [grab from far](https://www.curseforge.com/hytale/mods/grab-from-far)
+* [simple enchantments](https://www.curseforge.com/hytale/mods/simple-enchantments)
+* [extended backpacks](https://www.curseforge.com/hytale/mods/extended-backpacks)
 * 
 * 
 * 
