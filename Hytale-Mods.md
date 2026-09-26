@@ -16,3 +16,6 @@
 * [aetherhaven](https://www.curseforge.com/hytale/mods/aetherhaven)
 * [ymmersive carpentry](https://www.curseforge.com/hytale/mods/ymmersive-carpentry)
 * [ymmersive masonry](https://www.curseforge.com/hytale/mods/ymmersive-masonry)
+* [water well](https://www.curseforge.com/hytale/mods/water-well)
+* [pj hyperpickup](https://www.curseforge.com/hytale/mods/pj-hyperpickup)
+* 
