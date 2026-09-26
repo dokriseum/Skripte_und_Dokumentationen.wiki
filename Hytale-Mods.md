@@ -13,3 +13,4 @@
 * [alecs cats](https://www.curseforge.com/hytale/mods/alecs-cats)
 * [repair workbench](https://www.curseforge.com/hytale/mods/repair-workbench)
 * [ore crusher](https://www.curseforge.com/hytale/mods/ore-crusher)
+* [aetherhaven](https://www.curseforge.com/hytale/mods/aetherhaven)
