@@ -14,3 +14,5 @@
 * [repair workbench](https://www.curseforge.com/hytale/mods/repair-workbench)
 * [ore crusher](https://www.curseforge.com/hytale/mods/ore-crusher)
 * [aetherhaven](https://www.curseforge.com/hytale/mods/aetherhaven)
+* [ymmersive carpentry](https://www.curseforge.com/hytale/mods/ymmersive-carpentry)
+* [ymmersive masonry](https://www.curseforge.com/hytale/mods/ymmersive-masonry)
